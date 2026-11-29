@@ -184,8 +184,12 @@
         <!-- TELA 1: LOGIN / INICIAL                    -->
         <!-- ========================================== -->
         <div id="screen-login" class="screen active fade-in px-6 py-12 items-center justify-center relative">
+
+            <button onclick="window.reiniciarDemonstracao()" title="Reiniciar Demonstração" class="absolute top-4 right-4 z-20 w-10 h-10 flex items-center justify-center border-2 border-ink bg-white rounded-full shadow-hard-sm text-ink hover:bg-muted transition-colors">
+                <i data-feather="rotate-ccw" class="w-5 h-5"></i>
+            </button>
             
-            <div class="w-full flex flex-col items-center z-10 space-y-16">
+            <div class="w-full flex flex-col items-center z-10 space-y-2">
                 
                 <!-- Orbe Central & Títulos (Estilo Rabisco) -->
                 <div class="text-center flex flex-col items-center relative">
@@ -207,6 +211,17 @@
                         <p class="text-ink text-xl mt-4 max-w-[250px] mx-auto border-t-2 border-dashed border-ink/40 pt-3">
                             Conectando Talentos Técnicos e Negócios Locais
                         </p>
+                    </div>
+
+                    <div class="w-full grid grid-cols-2 gap-3 mt-3">
+                        <div class="bg-postit border-2 border-ink rounded-wobbly-sm shadow-hard-sm px-2 py-2 -rotate-1">
+                            <p id="placar-pedidos-abertos" class="font-kalam font-bold text-xl text-ink leading-none">8</p>
+                            <p class="font-patrick text-sm text-ink">Pedidos Abertos</p>
+                        </div>
+                        <div class="bg-white border-2 border-ink rounded-wobbly-sm shadow-hard-sm px-2 py-2 rotate-1">
+                            <p id="placar-horas-estagio" class="font-kalam font-bold text-xl text-ink leading-none">8h</p>
+                            <p class="font-patrick text-sm text-ink">de Estágio</p>
+                        </div>
                     </div>
                 </div>
 
@@ -233,6 +248,11 @@
                     </button>
                 </div>
             </div>
+
+            <button onclick="window.navigateTo('screen-creditos')" class="absolute bottom-2 text-ink/70 hover:text-pen font-patrick text-lg underline decoration-dashed underline-offset-4 flex items-center gap-2 rotate-1">
+                <i data-feather="info" class="w-4 h-4"></i>
+                Sobre o Projeto &amp; Créditos
+            </button>
         </div>
 
         <!-- ========================================== -->
@@ -262,6 +282,15 @@
                             <i data-feather="plus" class="w-5 h-5"></i>
                         </div>
                         <h3 class="font-kalam font-bold text-2xl text-ink mt-1">Novo Pedido</h3>
+                    </div>
+
+                    <div class="mb-6 relative z-10">
+                        <p class="font-kalam font-bold text-lg text-ink mb-2">Ideias rápidas (clique para preencher):</p>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="window.preencherIdeia('Lanchonete Sabor do Sertão', 'Preciso de um cardápio digital com QR Code para colocar nas mesas.')" class="bg-postit border-2 border-ink rounded-wobbly-sm shadow-hard-sm text-sm px-3 py-1 text-ink hover:bg-muted transition-colors">Cardápio QR</button>
+                            <button type="button" onclick="window.preencherIdeia('Mercadinho São José', 'Preciso de uma planilha simples para anotar vendas e fiado.')" class="bg-postit border-2 border-ink rounded-wobbly-sm shadow-hard-sm text-sm px-3 py-1 text-ink hover:bg-muted transition-colors">Controle de Caixa</button>
+                            <button type="button" onclick="window.preencherIdeia('Costuras da Dona Ana', 'Preciso de ajuda para criar um perfil profissional no Instagram e WhatsApp Business.')" class="bg-postit border-2 border-ink rounded-wobbly-sm shadow-hard-sm text-sm px-3 py-1 text-ink hover:bg-muted transition-colors">Divulgação</button>
+                        </div>
                     </div>
                     
                     <form id="form-pedido" class="space-y-6 relative z-10">
@@ -312,6 +341,97 @@
             </div>
         </div>
 
+        <!-- ========================================== -->
+        <!-- TELA 4: SOBRE & CRÉDITOS                   -->
+        <!-- ========================================== -->
+        <div id="screen-creditos" class="screen relative pb-12 bg-paper">
+
+            <header class="sticky top-0 z-20 px-5 py-6 flex items-center bg-paper/90 backdrop-blur-sm border-b-[3px] border-ink/20 border-dashed">
+                <button onclick="window.navigateTo('screen-login')" class="w-12 h-12 flex items-center justify-center text-ink bg-white border-[3px] border-ink rounded-wobbly shadow-hard-sm transition-all active:shadow-none active:translate-x-[2px] active:translate-y-[2px] -rotate-2 hover:bg-muted">
+                    <i data-feather="arrow-left" class="w-6 h-6"></i>
+                </button>
+                <div class="ml-4 mt-1">
+                    <h2 class="font-kalam font-bold text-ink text-2xl leading-none">Sobre &amp; Créditos</h2>
+                    <span class="font-patrick text-lg text-ink/70">Quem faz essa conexão acontecer</span>
+                </div>
+            </header>
+
+            <div class="p-5 space-y-10 mt-2">
+                <section class="bg-white p-6 rounded-wobbly-sm shadow-hard border-[3px] border-ink relative rotate-1">
+                    <div class="tape"></div>
+                    <h3 class="font-kalam font-bold text-2xl text-ink mb-5 mt-1 border-b-2 border-dashed border-ink/30 pb-2">A Escola &amp; O Projeto</h3>
+                    <div class="space-y-5 font-patrick text-lg text-ink relative z-10">
+                        <div>
+                            <h4 class="font-kalam font-bold text-xl">Nome da Escola</h4>
+                            <!-- Preencha aqui com o nome da escola. -->
+                            <p class="text-ink/70">[Nome da Escola]</p>
+                        </div>
+                        <div>
+                            <h4 class="font-kalam font-bold text-xl">Por que criamos?</h4>
+                            <!-- Preencha aqui com um breve parágrafo sobre a motivação do projeto. -->
+                            <p class="text-ink/70">[Escreva aqui, em poucas linhas, por que este projeto foi criado.]</p>
+                        </div>
+                        <div>
+                            <h4 class="font-kalam font-bold text-xl">Como foi feito?</h4>
+                            <!-- Personalize este texto com detalhes sobre o desenvolvimento do projeto. -->
+                            <p class="text-ink/70">Feito com HTML, Tailwind CSS e JavaScript, o projeto conecta alunos com habilidades técnicas a negócios locais que precisam de soluções digitais.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h3 class="font-kalam font-bold text-3xl text-ink text-center mb-8 rotate-1">Nossa Equipe</h3>
+
+                    <div class="flex justify-center mb-8">
+                        <article class="w-2/3 max-w-[220px] bg-white p-3 pb-5 border-[3px] border-ink shadow-hard relative -rotate-2">
+                            <div class="tape tape-alt"></div>
+                            <!-- Troque o caminho abaixo pela foto do Professor Orientador. -->
+                            <img src="alunos-mandacaru/ryan.jpeg" alt="Foto do Professor Orientador" class="w-full aspect-square object-cover border-2 border-ink/20 bg-muted">
+                            <!-- Preencha aqui com o nome do Professor Orientador. -->
+                            <h4 class="font-kalam font-bold text-xl text-ink text-center mt-3">Ryan Marcelino Gomes Felix dos Santos</h4>
+                            <p class="font-patrick text-lg text-ink/70 text-center">Professor Orientador</p>
+                        </article>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <article class="bg-white p-2 pb-4 border-[3px] border-ink shadow-hard relative -rotate-2">
+                            <!-- Troque o caminho abaixo pela foto do Aluno 1. -->
+                            <img src="alunos-mandacaru/caio.jpeg" alt="Foto do Aluno 1" class="w-full aspect-square object-[50%_20%] border-2 border-ink/20 bg-muted">
+                            <!-- Preencha aqui com o nome e a função do Aluno 1. -->
+                            <h4 class="font-kalam font-bold text-lg text-ink text-center mt-2">Caio Vitor Barbosa Claudino</h4>
+                            <p class="font-patrick text-base text-ink/70 text-center">Programador WEB - HTML</p>
+                        </article>
+                        <article class="bg-white p-2 pb-4 border-[3px] border-ink shadow-hard relative rotate-2">
+                            <!-- Troque o caminho abaixo pela foto do Aluno 2. -->
+                            <img src="alunos-mandacaru/leonardo.jpeg" alt="Foto do Aluno 2" class="w-full aspect-square object-top border-2 border-ink/20 bg-muted">
+                            <!-- Preencha aqui com o nome e a função do Aluno 2. -->
+                            <h4 class="font-kalam font-bold text-lg text-ink text-center mt-2">Leonardo Leal de Melo</h4>
+                            <p class="font-patrick text-base text-ink/70 text-center">Programador WEB - JavaScript</p>
+                        </article>
+                        <article class="bg-white p-2 pb-4 border-[3px] border-ink shadow-hard relative rotate-2">
+                            <!-- Troque o caminho abaixo pela foto do Aluno 3. -->
+                            <img src="alunos-mandacaru/Gulherme.jpeg" alt="Foto do Aluno 3" class="w-full aspect-square object-cover border-2 border-ink/20 bg-muted">
+                            <!-- Preencha aqui com o nome e a função do Aluno 3. -->
+                            <h4 class="font-kalam font-bold text-lg text-ink text-center mt-2">Guilherme Revorêdo de Brito</h4>
+                            <p class="font-patrick text-base text-ink/70 text-center">Code Reviewer</p>
+                        </article>
+                        <article class="bg-white p-2 pb-4 border-[3px] border-ink shadow-hard relative -rotate-2">
+                            <!-- Troque o caminho abaixo pela foto do Aluno 4. -->
+                            <img src="alunos-mandacaru/samuel.jpeg" alt="Foto do Aluno 4" class="w-full aspect-square object-cover border-2 border-ink/20 bg-muted">
+                            <!-- Preencha aqui com o nome e a função do Aluno 4. -->
+                            <h4 class="font-kalam font-bold text-lg text-ink text-center mt-2">Samuel Tavares Cavalcante</h4>
+                            <p class="font-patrick text-base text-ink/70 text-center">Programador WEB - CSS</p>
+                        </article>
+                    </div>
+                </section>
+
+                <a href="https://github.com/SEU-USUARIO/SEU-REPO" target="_blank" class="w-full bg-postit border-[3px] border-ink text-ink font-kalam font-bold text-2xl min-h-16 px-4 rounded-wobbly shadow-hard transition-all hover:bg-pen hover:text-white hover:shadow-hard-hover hover:translate-x-[2px] hover:translate-y-[2px] active:shadow-none active:translate-x-[4px] active:translate-y-[4px] flex items-center justify-center gap-3 text-center">
+                    <i data-feather="github" class="w-6 h-6 shrink-0"></i>
+                    Ver Código no GitHub
+                </a>
+            </div>
+        </div>
+
     </div>
 
     <script>
@@ -353,10 +473,33 @@
         };
 
         function renderTelas() {
+            const pedidosAbertos = demandas.filter(d => d.status === 'Aberto').length;
+            const horasEstagio = demandas.filter(d => d.status === 'Em Andamento').length * 20;
+            document.getElementById('placar-pedidos-abertos').textContent = pedidosAbertos;
+            document.getElementById('placar-horas-estagio').textContent = `${horasEstagio}h`;
             renderEmpreendedorList();
             renderAlunoFeed();
             feather.replace({ 'stroke-width': 2.5 });
         }
+
+        window.reiniciarDemonstracao = function() {
+            demandas = [
+                {
+                    id: 1,
+                    negocio: 'Tapiocaria da Dona Maria',
+                    pedido: 'Criar um cardápio online com QR Code para os clientes acessarem pelo celular.',
+                    status: 'Aberto'
+                },
+                {
+                    id: 2,
+                    negocio: 'Oficina do João',
+                    pedido: 'Uma planilha automatizada simples para controle de peças.',
+                    status: 'Aberto'
+                }
+            ];
+            renderTelas();
+            showToast("Mural reiniciado para nova visita!");
+        };
 
         // Renderiza a lista do Empreendedor com estética de Post-its e recortes
         function renderEmpreendedorList() {
@@ -462,6 +605,11 @@
                 container.innerHTML += card;
             });
         }
+
+        window.preencherIdeia = function(negocio, pedido) {
+            document.getElementById('negocio').value = negocio;
+            document.getElementById('pedido').value = pedido;
+        };
 
         // Lógica do formulário
         document.getElementById('form-pedido').addEventListener('submit', function(e) {
